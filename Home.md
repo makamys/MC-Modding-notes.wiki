@@ -1,0 +1,1 @@
+Hi, and welcome to this is wiki thingy. Sometimes I'll write notes here about modding Minecraft in case I inevitably forget them. Maybe other people will find it useful too.
