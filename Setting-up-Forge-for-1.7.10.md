@@ -41,8 +41,8 @@ A problem occurred evaluating root project 'forge-1.7.10-10.13.4.1614-1.7.10-src
       > java.lang.NullPointerException (no error message)
 ```
 
-If you get this error, your Gradle version is too high. I get this error with Gradle-4.8.1. Due to API changes in Gradle 4.5, ForgeGradle 1.2 doesn't work with Gradle 4.5 and higher. To downgrade gradle, you can run
-`./gradlew wrapper --gradle-version 2.1` (or you can put whatever version you want).
+If you get this error, your Gradle version is too high. I get this error with Gradle-4.8.1. Due to API changes in Gradle 4.5, ForgeGradle 1.2 doesn't work with Gradle 4.5 and higher. To downgrade gradle, you can paste the gradle files from the 1.12.2 mdk, or run
+`./gradlew wrapper --gradle-version 2.1` (or you can put whatever version you want). The latter won't work if Gradle can't run your buildscript (`build.gradle`), so either rename the buildscript temporarily while doing this, or move the gradle files to some empty folder, downgrade there, then move them back.
 
 Apparently there's a version of ForgeGradle that supports Gradle 4.5 and higher, but I couldn't get it to work. It can be found here: https://github.com/anatawa12/ForgeGradle
 
