@@ -31,6 +31,9 @@ The easiest way to do this is to download the forge mdk for 1.12.2, which includ
 ### 4. Build!
 At this point `./gradlew build` should work!
 
+## Mixins and Eclipse
+Check out the [Forge-Mixin-1_7_10 example](https://github.com/makamys/MC-Modding-notes/tree/master/examples/Forge-Mixin-1_7_10) for hints on how to get mixins working, and run the project in Eclipse.
+
 ## Troubleshooting
 
 ```
