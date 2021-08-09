@@ -1,5 +1,8 @@
 I found very little documentation about this on the internet, so here's a guide to building an 1.7.10 mod using ForgeGradle, working in 2020-03-05.
 
+## Example project
+The easiest way is to use my [forge-mod-template](https://github.com/makamys/forge-mod-template). The notes below are preserved to chronicle my journey towards figuring it out.
+
 ## How to 1.7.10
 
 ### 1. Get a Forge src zip.
@@ -26,13 +29,10 @@ It turns out Maven stopped supporting HTTPS in 2020-01-15, and Gradle-2.0, which
 ### 3. Upgrade gradle
 Gradle-2.1 and higher support HTTPS. 
 
-The easiest way to do this is to download the forge mdk for 1.12.2, which includes Gradle 2.14. Copy the `gradle` folder, `gradlew` and `gradlew.bat` into your 1.7.10 folder.
+To upgrade your Gradle wrapper, edit `gradle/wrapper/gradle-wrapper.properties` and change the `distributionUrl` to end with `gradle-<version>-bin.zip`. Set the version to at least `2.1`. ForgeGradle 1.2 supports up to `4.4.1`.
 
 ### 4. Build!
 At this point `./gradlew build` should work!
-
-## Mixins and Eclipse
-Check out the [Forge-Mixin-1_7_10 example](https://github.com/makamys/MC-Modding-notes/tree/master/examples/Forge-Mixin-1_7_10) for hints on how to get mixins working, and run the project in Eclipse.
 
 ## Troubleshooting
 
@@ -44,11 +44,11 @@ A problem occurred evaluating root project 'forge-1.7.10-10.13.4.1614-1.7.10-src
       > java.lang.NullPointerException (no error message)
 ```
 
-If you get this error, your Gradle version is too high. I get this error with Gradle-4.8.1. Due to API changes in Gradle 4.5, ForgeGradle 1.2 doesn't work with Gradle 4.5 and higher. To downgrade gradle, you can paste the gradle files from the 1.12.2 mdk, or run
-`./gradlew wrapper --gradle-version 2.1` (or you can put whatever version you want). The latter won't work if Gradle can't run your buildscript (`build.gradle`), so either rename the buildscript temporarily while doing this, or move the gradle files to some empty folder, downgrade there, then move them back.
+If you get this error, your Gradle version is too high. I get this error with Gradle-4.8.1. Due to API changes in Gradle 4.5, ForgeGradle 1.2 doesn't work with Gradle 4.5 and higher.
 
-Apparently there's a version of ForgeGradle that supports Gradle 4.5 and higher, but I couldn't get it to work. It can be found here: https://github.com/anatawa12/ForgeGradle
-
+There are some forks of ForgeGradle available that support Gradle 4.5 and higher, but I don't have much experience with them. The ones I know of are:
+* https://github.com/anatawa12/ForgeGradle
+* https://github.com/GTNH2/ForgeGradle
 ----
 
 (Source used: https://qrunch.net/@toliner/entries/XsEydENmoDjW2qY7)
